@@ -84,17 +84,14 @@ builder.queryField("task", (t) => t.prismaField({
         }),
     },
     resolve: async (query, root, args, ctx, info) => {
-        const exists = await ctx.prisma.task.findUnique({
-            where: { id: args.id }
-        });
-
-        if (!exists) throw notFound("Task");
-
-        return ctx.prisma.task.findUnique({
+        const task = await ctx.prisma.task.findUnique({
             ...query,
             where: {
                 id: args.id,
             }
         })
+
+        if (!task) throw notFound("Task");
+        return task
     }
 }));

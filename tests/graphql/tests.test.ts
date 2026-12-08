@@ -67,8 +67,8 @@ describe.sequential("Task integration", () => {
     it("updates a task partially", async () => {
         const response = await execute(
             `
-            mutation UpdateTask($id: ID!, $title: String) {
-              updateTask(id: $id, title: $title) {
+            mutation UpdateTask($id: ID!, $input: UpdateTaskInput!) {
+              updateTask(id: $id, input: $input) {
                 id
                 title
                 completed
@@ -77,7 +77,9 @@ describe.sequential("Task integration", () => {
             `,
             {
                 id: seeded.taskIds[0],
-                title: "Write integration tests",
+                input: {
+                    title: "Write integration tests",
+                }
             },
         );
 
@@ -85,8 +87,10 @@ describe.sequential("Task integration", () => {
             data?: {
                 updateTask?: {
                     id: string;
-                    title: string;
-                    completed: boolean;
+                    input: {
+                        title: string,
+                        completed: boolean
+                    }
                 };
             };
             errors?: Array<{ message: string }>;
@@ -96,7 +100,7 @@ describe.sequential("Task integration", () => {
         expect(body.data?.updateTask).toEqual({
             id: seeded.taskIds[0],
             title: "Write integration tests",
-            completed: false,
+            completed: false
         });
 
         const updated = await prisma.task.findUnique({

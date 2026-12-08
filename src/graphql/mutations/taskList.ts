@@ -1,5 +1,6 @@
 import {builder} from "../builder";
 import {TaskListType} from "../schema";
+import {z} from "zod";
 
 builder.mutationField("addTaskList", (t) => t.prismaField({
     type: TaskListType,
@@ -8,9 +9,7 @@ builder.mutationField("addTaskList", (t) => t.prismaField({
             required: true,
             description: "The task list name",
             validate: {
-                type: "string",
-                minLength: 1,
-                maxLength: 100
+                schema: z.string().min(1).max(100)
             }
         })
     },
