@@ -4,6 +4,10 @@ Task list GraphQL API built with Node.js, TypeScript, Yoga, Pothos, Prisma, Zod,
 
 I had to learn GraphQL while working on this take-home, so I kept the schema split by domain and the setup steps simple.
 
+![GraphiQL query and paginated JSON response from Task List API](docs/images/task-list-api.jpg)
+
+This local GraphiQL session queries seeded sample tasks. It returns three of four tasks and reports that another page is available.
+
 ## What It Does
 
 - `TaskList` has an `id`, `name`, `createdAt`, and many tasks
